@@ -339,3 +339,13 @@ Based on:
 - [go v1.9.0] .
 ### Releases
 - [Go v1.9.0] https://github.com/freshworks-oss/firehydrant-go-sdk/releases/tag/v1.9.0 - .
+
+## 2026-12-05 00:30:57
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v1.10.0] .
+### Releases
+- [Go v1.10.0] https://github.com/freshworks-oss/firehydrant-go-sdk/releases/tag/v1.10.0 - .
