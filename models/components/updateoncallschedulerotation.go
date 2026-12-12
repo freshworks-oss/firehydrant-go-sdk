@@ -48,6 +48,15 @@ const (
 func (e UpdateOnCallScheduleRotationType) ToPointer() *UpdateOnCallScheduleRotationType {
 	return &e
 }
+
+// UpdateOnCallScheduleRotationTypeValues returns every known UpdateOnCallScheduleRotationType value in schema order.
+func UpdateOnCallScheduleRotationTypeValues() []UpdateOnCallScheduleRotationType {
+	return []UpdateOnCallScheduleRotationType{
+		UpdateOnCallScheduleRotationTypeDaily,
+		UpdateOnCallScheduleRotationTypeWeekly,
+		UpdateOnCallScheduleRotationTypeCustom,
+	}
+}
 func (e *UpdateOnCallScheduleRotationType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -81,6 +90,19 @@ const (
 
 func (e UpdateOnCallScheduleRotationHandoffDay) ToPointer() *UpdateOnCallScheduleRotationHandoffDay {
 	return &e
+}
+
+// UpdateOnCallScheduleRotationHandoffDayValues returns every known UpdateOnCallScheduleRotationHandoffDay value in schema order.
+func UpdateOnCallScheduleRotationHandoffDayValues() []UpdateOnCallScheduleRotationHandoffDay {
+	return []UpdateOnCallScheduleRotationHandoffDay{
+		UpdateOnCallScheduleRotationHandoffDayMonday,
+		UpdateOnCallScheduleRotationHandoffDayTuesday,
+		UpdateOnCallScheduleRotationHandoffDayWednesday,
+		UpdateOnCallScheduleRotationHandoffDayThursday,
+		UpdateOnCallScheduleRotationHandoffDayFriday,
+		UpdateOnCallScheduleRotationHandoffDaySaturday,
+		UpdateOnCallScheduleRotationHandoffDaySunday,
+	}
 }
 func (e *UpdateOnCallScheduleRotationHandoffDay) UnmarshalJSON(data []byte) error {
 	var v string
@@ -164,6 +186,19 @@ const (
 func (e UpdateOnCallScheduleRotationStartDay) ToPointer() *UpdateOnCallScheduleRotationStartDay {
 	return &e
 }
+
+// UpdateOnCallScheduleRotationStartDayValues returns every known UpdateOnCallScheduleRotationStartDay value in schema order.
+func UpdateOnCallScheduleRotationStartDayValues() []UpdateOnCallScheduleRotationStartDay {
+	return []UpdateOnCallScheduleRotationStartDay{
+		UpdateOnCallScheduleRotationStartDayMonday,
+		UpdateOnCallScheduleRotationStartDayTuesday,
+		UpdateOnCallScheduleRotationStartDayWednesday,
+		UpdateOnCallScheduleRotationStartDayThursday,
+		UpdateOnCallScheduleRotationStartDayFriday,
+		UpdateOnCallScheduleRotationStartDaySaturday,
+		UpdateOnCallScheduleRotationStartDaySunday,
+	}
+}
 func (e *UpdateOnCallScheduleRotationStartDay) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -205,6 +240,19 @@ const (
 
 func (e UpdateOnCallScheduleRotationEndDay) ToPointer() *UpdateOnCallScheduleRotationEndDay {
 	return &e
+}
+
+// UpdateOnCallScheduleRotationEndDayValues returns every known UpdateOnCallScheduleRotationEndDay value in schema order.
+func UpdateOnCallScheduleRotationEndDayValues() []UpdateOnCallScheduleRotationEndDay {
+	return []UpdateOnCallScheduleRotationEndDay{
+		UpdateOnCallScheduleRotationEndDayMonday,
+		UpdateOnCallScheduleRotationEndDayTuesday,
+		UpdateOnCallScheduleRotationEndDayWednesday,
+		UpdateOnCallScheduleRotationEndDayThursday,
+		UpdateOnCallScheduleRotationEndDayFriday,
+		UpdateOnCallScheduleRotationEndDaySaturday,
+		UpdateOnCallScheduleRotationEndDaySunday,
+	}
 }
 func (e *UpdateOnCallScheduleRotationEndDay) UnmarshalJSON(data []byte) error {
 	var v string
@@ -306,6 +354,16 @@ type UpdateOnCallScheduleRotation struct {
 	// retained and applied to any newly generated shifts. Defaults to false.
 	//
 	ClearOverrides *bool `json:"clear_overrides,omitzero"`
+	// Whether or not to keep the rotation's existing on-call order when updating it regenerates its
+	// shifts. If true, newly generated shifts will start with the member whose turn it is at the
+	// `effective_at` time and continue the existing sequence, including turns for gaps and unassigned
+	// shifts. This is done on a best-effort basis when members are added, removed, or reordered. It has
+	// no effect until the rotation has a recorded on-call history at the `effective_at` time, which
+	// exists once the rotation has been regenerated since this option became available, or about six
+	// months after that. The order of the rotation's members is not modified. Only applies when the
+	// update regenerates shifts. Defaults to false.
+	//
+	MaintainOnCallOrder *bool `json:"maintain_on_call_order,omitzero"`
 }
 
 func (u UpdateOnCallScheduleRotation) MarshalJSON() ([]byte, error) {
@@ -408,4 +466,11 @@ func (u *UpdateOnCallScheduleRotation) GetClearOverrides() *bool {
 		return nil
 	}
 	return u.ClearOverrides
+}
+
+func (u *UpdateOnCallScheduleRotation) GetMaintainOnCallOrder() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.MaintainOnCallOrder
 }

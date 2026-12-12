@@ -48,6 +48,15 @@ const (
 func (e PreviewOnCallScheduleRotationType) ToPointer() *PreviewOnCallScheduleRotationType {
 	return &e
 }
+
+// PreviewOnCallScheduleRotationTypeValues returns every known PreviewOnCallScheduleRotationType value in schema order.
+func PreviewOnCallScheduleRotationTypeValues() []PreviewOnCallScheduleRotationType {
+	return []PreviewOnCallScheduleRotationType{
+		PreviewOnCallScheduleRotationTypeDaily,
+		PreviewOnCallScheduleRotationTypeWeekly,
+		PreviewOnCallScheduleRotationTypeCustom,
+	}
+}
 func (e *PreviewOnCallScheduleRotationType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -81,6 +90,19 @@ const (
 
 func (e PreviewOnCallScheduleRotationHandoffDay) ToPointer() *PreviewOnCallScheduleRotationHandoffDay {
 	return &e
+}
+
+// PreviewOnCallScheduleRotationHandoffDayValues returns every known PreviewOnCallScheduleRotationHandoffDay value in schema order.
+func PreviewOnCallScheduleRotationHandoffDayValues() []PreviewOnCallScheduleRotationHandoffDay {
+	return []PreviewOnCallScheduleRotationHandoffDay{
+		PreviewOnCallScheduleRotationHandoffDayMonday,
+		PreviewOnCallScheduleRotationHandoffDayTuesday,
+		PreviewOnCallScheduleRotationHandoffDayWednesday,
+		PreviewOnCallScheduleRotationHandoffDayThursday,
+		PreviewOnCallScheduleRotationHandoffDayFriday,
+		PreviewOnCallScheduleRotationHandoffDaySaturday,
+		PreviewOnCallScheduleRotationHandoffDaySunday,
+	}
 }
 func (e *PreviewOnCallScheduleRotationHandoffDay) UnmarshalJSON(data []byte) error {
 	var v string
@@ -164,6 +186,19 @@ const (
 func (e PreviewOnCallScheduleRotationStartDay) ToPointer() *PreviewOnCallScheduleRotationStartDay {
 	return &e
 }
+
+// PreviewOnCallScheduleRotationStartDayValues returns every known PreviewOnCallScheduleRotationStartDay value in schema order.
+func PreviewOnCallScheduleRotationStartDayValues() []PreviewOnCallScheduleRotationStartDay {
+	return []PreviewOnCallScheduleRotationStartDay{
+		PreviewOnCallScheduleRotationStartDayMonday,
+		PreviewOnCallScheduleRotationStartDayTuesday,
+		PreviewOnCallScheduleRotationStartDayWednesday,
+		PreviewOnCallScheduleRotationStartDayThursday,
+		PreviewOnCallScheduleRotationStartDayFriday,
+		PreviewOnCallScheduleRotationStartDaySaturday,
+		PreviewOnCallScheduleRotationStartDaySunday,
+	}
+}
 func (e *PreviewOnCallScheduleRotationStartDay) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -205,6 +240,19 @@ const (
 
 func (e PreviewOnCallScheduleRotationEndDay) ToPointer() *PreviewOnCallScheduleRotationEndDay {
 	return &e
+}
+
+// PreviewOnCallScheduleRotationEndDayValues returns every known PreviewOnCallScheduleRotationEndDay value in schema order.
+func PreviewOnCallScheduleRotationEndDayValues() []PreviewOnCallScheduleRotationEndDay {
+	return []PreviewOnCallScheduleRotationEndDay{
+		PreviewOnCallScheduleRotationEndDayMonday,
+		PreviewOnCallScheduleRotationEndDayTuesday,
+		PreviewOnCallScheduleRotationEndDayWednesday,
+		PreviewOnCallScheduleRotationEndDayThursday,
+		PreviewOnCallScheduleRotationEndDayFriday,
+		PreviewOnCallScheduleRotationEndDaySaturday,
+		PreviewOnCallScheduleRotationEndDaySunday,
+	}
 }
 func (e *PreviewOnCallScheduleRotationEndDay) UnmarshalJSON(data []byte) error {
 	var v string
@@ -310,6 +358,16 @@ type PreviewOnCallScheduleRotation struct {
 	// retained and applied to any newly generated shifts. Defaults to false.
 	//
 	ClearOverrides *bool `json:"clear_overrides,omitzero"`
+	// Whether or not to keep the rotation's existing on-call order when updating it regenerates its
+	// shifts. If true, newly generated shifts will start with the member whose turn it is at the
+	// `effective_at` time and continue the existing sequence, including turns for gaps and unassigned
+	// shifts. This is done on a best-effort basis when members are added, removed, or reordered. It has
+	// no effect until the rotation has a recorded on-call history at the `effective_at` time, which
+	// exists once the rotation has been regenerated since this option became available, or about six
+	// months after that. The order of the rotation's members is not modified. Only applies when the
+	// update regenerates shifts. Defaults to false.
+	//
+	MaintainOnCallOrder *bool `json:"maintain_on_call_order,omitzero"`
 	// An ISO8601 time string specifying the start of the time window to preview. Defaults to now.
 	From *string `json:"from,omitzero"`
 	// An ISO8601 time string specifying the end of the time window to preview. Defaults to two weeks from now.
@@ -430,6 +488,13 @@ func (p *PreviewOnCallScheduleRotation) GetClearOverrides() *bool {
 		return nil
 	}
 	return p.ClearOverrides
+}
+
+func (p *PreviewOnCallScheduleRotation) GetMaintainOnCallOrder() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.MaintainOnCallOrder
 }
 
 func (p *PreviewOnCallScheduleRotation) GetFrom() *string {
